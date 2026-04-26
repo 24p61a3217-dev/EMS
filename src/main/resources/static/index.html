@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Management System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<main class="auth-shell">
+    <section class="auth-grid">
+        <article class="hero-card">
+            <div>
+                <span class="eyebrow">Smart Club Event Management System</span>
+                <h1>Run college events with a clean admin and student flow.</h1>
+                <p>
+                    This web application follows the flow from your project material: admins create and manage events,
+                    students view and register for them, each registration receives a unique entry code, and admins can
+                    track participant counts, attendance, and reports.
+                </p>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">A</div>
+                        <div>
+                            <strong>Admin control</strong>
+                            Create events, edit details, check registration totals, verify codes, mark attendance, and export reports.
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">S</div>
+                        <div>
+                            <strong>Student simplicity</strong>
+                            Students only need to log in, browse upcoming events, register, and keep their entry code ready.
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">R</div>
+                        <div>
+                            <strong>Reports and attendance</strong>
+                            Every registration is counted, reportable, and can be validated at the event gate using the unique code.
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="demo-panel">
+                <strong>Built with Java, Spring Boot, JDBC, MySQL, and JWT</strong>
+                <p class="muted">The backend exposes role-based APIs while the UI stays simple, responsive, and easy to demo.</p>
+            </div>
+        </article>
+
+        <aside class="auth-card hero-card">
+            <div>
+                <div class="role-switch">
+                    <button type="button" class="active" data-role-switch="ADMIN" data-role-switch-label="Admin">Admin</button>
+                    <button type="button" data-role-switch="STUDENT" data-role-switch-label="Student">Student</button>
+                </div>
+
+                <div style="margin-top: 24px;">
+                    <h2 id="loginTitle">Admin Login</h2>
+                    <p class="muted">Use the correct role tab to sign in. Students can also create a new account below.</p>
+                </div>
+
+                <form id="loginForm" class="mini-list">
+                    <input type="hidden" id="expectedRole" value="ADMIN">
+                    <div class="field">
+                        <label for="loginEmail">Email</label>
+                        <input id="loginEmail" type="email" placeholder="name@example.com" required>
+                    </div>
+                    <div class="field">
+                        <label for="loginPassword">Password</label>
+                        <input id="loginPassword" type="password" placeholder="Enter password" required>
+                    </div>
+                    <div class="button-row">
+                        <button type="submit" class="btn">Log In</button>
+                    </div>
+                </form>
+
+                <div class="demo-panel" style="margin-top: 18px;">
+                    <strong>Demo accounts</strong>
+                    <p class="muted">These are seeded automatically when the app starts.</p>
+                    <div class="button-row">
+                        <button type="button" id="useAdminDemo" class="btn-secondary">Use Admin Demo</button>
+                        <button type="button" id="useStudentDemo" class="btn-secondary">Use Student Demo</button>
+                    </div>
+                    <code>Admin: admin@campus.local / admin123</code><br>
+                    <code>Student: student@campus.local / student123</code>
+                </div>
+            </div>
+
+            <div>
+                <div class="section-head" style="margin-bottom: 10px;">
+                    <div>
+                        <h2 style="margin: 0;">New Student?</h2>
+                        <p class="muted" style="margin: 6px 0 0;">Create a student account and go straight to the event list.</p>
+                    </div>
+                </div>
+                <form id="signupForm" class="form-grid">
+                    <div class="field span-2">
+                        <label for="signupName">Full Name</label>
+                        <input id="signupName" type="text" placeholder="Enter full name" required>
+                    </div>
+                    <div class="field span-2">
+                        <label for="signupEmail">Email</label>
+                        <input id="signupEmail" type="email" placeholder="student@example.com" required>
+                    </div>
+                    <div class="field span-2">
+                        <label for="signupPassword">Password</label>
+                        <input id="signupPassword" type="password" placeholder="Minimum 6 characters" required>
+                    </div>
+                    <div class="field span-2">
+                        <button type="submit" class="btn">Create Student Account</button>
+                    </div>
+                </form>
+            </div>
+        </aside>
+    </section>
+</main>
+
+<script src="/js/shared.js"></script>
+<script src="/js/auth.js"></script>
+</body>
+</html>

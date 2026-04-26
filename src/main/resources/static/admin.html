@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Event Management</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand-block">
+        <span class="brand-tag">ADMIN PANEL</span>
+        <strong>Event Management System</strong>
+        <span class="muted">Create events, manage registrations, verify entry codes, and generate reports.</span>
+    </div>
+    <div class="page-actions">
+        <span class="pill" id="adminName">Admin</span>
+        <button id="downloadAllReport" class="btn-secondary">Download Participant Report</button>
+        <button id="logoutButton" class="btn-ghost">Log Out</button>
+    </div>
+</header>
+
+<main class="page-shell page-grid">
+    <section class="stats-grid">
+        <article class="stat-card card">
+            <span>Total Events</span>
+            <div class="stat-value" id="totalEvents">0</div>
+        </article>
+        <article class="stat-card card">
+            <span>Total Registrations</span>
+            <div class="stat-value" id="totalRegistrations">0</div>
+        </article>
+        <article class="stat-card card">
+            <span>Checked-In Participants</span>
+            <div class="stat-value" id="checkedInCount">0</div>
+        </article>
+        <article class="stat-card card">
+            <span>Total Students</span>
+            <div class="stat-value" id="totalStudents">0</div>
+        </article>
+    </section>
+
+    <section class="split-grid">
+        <article class="card">
+            <div class="section-head">
+                <div>
+                    <h2 id="formHeading">Create New Event</h2>
+                    <p class="muted">Set the title, venue, date, time, capacity, and current registration status.</p>
+                </div>
+            </div>
+
+            <form id="eventForm" class="form-grid">
+                <div class="field span-2">
+                    <label for="title">Event Title</label>
+                    <input id="title" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="category">Category</label>
+                    <input id="category" type="text" placeholder="Workshop, Seminar, Cultural, Competition..." required>
+                </div>
+                <div class="field">
+                    <label for="organizer">Organizer</label>
+                    <input id="organizer" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="eventDate">Date</label>
+                    <input id="eventDate" type="date" required>
+                </div>
+                <div class="field">
+                    <label for="eventTime">Time</label>
+                    <input id="eventTime" type="time" required>
+                </div>
+                <div class="field">
+                    <label for="venue">Venue</label>
+                    <input id="venue" type="text" required>
+                </div>
+                <div class="field">
+                    <label for="capacity">Capacity</label>
+                    <input id="capacity" type="number" min="1" placeholder="Optional">
+                </div>
+                <div class="field span-2">
+                    <label for="description">Description</label>
+                    <textarea id="description" required></textarea>
+                </div>
+                <div class="field">
+                    <label for="status">Status</label>
+                    <select id="status">
+                        <option value="OPEN">OPEN</option>
+                        <option value="CLOSED">CLOSED</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                    </select>
+                </div>
+                <div class="field span-2 button-row">
+                    <button id="submitEventButton" type="submit" class="btn">Create Event</button>
+                    <button id="eventFormReset" type="button" class="btn-secondary">Reset Form</button>
+                </div>
+            </form>
+        </article>
+
+        <article class="card">
+            <div class="section-head">
+                <div>
+                    <h2>Registration Code Verifier</h2>
+                    <p class="muted">Use a student’s code at the event gate to validate registration and mark attendance.</p>
+                </div>
+            </div>
+            <form id="lookupForm" class="mini-list">
+                <div class="field">
+                    <label for="lookupCode">Registration Code</label>
+                    <input id="lookupCode" type="text" placeholder="Example: EVT-AB34XQ8P">
+                </div>
+                <div class="button-row">
+                    <button type="submit" class="btn">Check Code</button>
+                </div>
+            </form>
+            <div id="lookupResult" style="margin-top: 18px;"></div>
+        </article>
+    </section>
+
+    <section class="table-card">
+        <div class="section-head">
+            <div>
+                <h2>All Events</h2>
+                <p class="muted">Each row shows the number of student registrations and attendance already recorded.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Schedule</th>
+                    <th>Venue</th>
+                    <th>Status</th>
+                    <th>Registrations</th>
+                    <th>Checked In</th>
+                    <th>Seats Left</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody id="eventsTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="registrationPanel" class="table-card hidden">
+        <div class="section-head">
+            <div>
+                <h2 id="registrationTitle">Registrations</h2>
+                <p class="muted">View all students registered for this event and mark them attended as they arrive.</p>
+            </div>
+            <button id="downloadEventReport" class="btn-secondary">Download Event Report</button>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Code</th>
+                    <th>Status</th>
+                    <th>Registered At</th>
+                    <th>Attended At</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+                <tbody id="registrationTableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="table-card">
+        <div class="section-head">
+            <div>
+                <h2>Recent Registrations</h2>
+                <p class="muted">A quick snapshot of the latest student signups across all events.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Event</th>
+                    <th>Code</th>
+                    <th>Status</th>
+                    <th>Registered At</th>
+                </tr>
+                </thead>
+                <tbody id="recentRegistrationsBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/shared.js"></script>
+<script src="/js/admin.js"></script>
+</body>
+</html>

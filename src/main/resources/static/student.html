@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | Event Management</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand-block">
+        <span class="brand-tag">STUDENT PANEL</span>
+        <strong>Event Management System</strong>
+        <span class="muted">See upcoming events, register in one click, and keep your unique event code ready.</span>
+    </div>
+    <div class="page-actions">
+        <span class="pill" id="studentName">Student</span>
+        <button id="logoutButton" class="btn-ghost">Log Out</button>
+    </div>
+</header>
+
+<main class="page-shell page-grid">
+    <section class="stats-grid">
+        <article class="stat-card card">
+            <span>Open Events</span>
+            <div class="stat-value" id="availableEvents">0</div>
+        </article>
+        <article class="stat-card card">
+            <span>My Registrations</span>
+            <div class="stat-value" id="myRegistrationsCount">0</div>
+        </article>
+        <article class="stat-card card">
+            <span>Checked-In Events</span>
+            <div class="stat-value" id="checkedInCount">0</div>
+        </article>
+        <article class="stat-card card">
+            <span>Entry Ready</span>
+            <div class="stat-value">Code</div>
+        </article>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+            <div>
+                <h2>Available Events</h2>
+                <p class="muted">Register for any open event. Once you register, your unique code appears immediately.</p>
+            </div>
+        </div>
+        <div class="event-grid" id="eventsGrid"></div>
+    </section>
+
+    <section class="table-card">
+        <div class="section-head">
+            <div>
+                <h2>My Registrations</h2>
+                <p class="muted">These are the events you have already registered for, along with your entry code.</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr>
+                    <th>Event</th>
+                    <th>Schedule</th>
+                    <th>Venue</th>
+                    <th>Entry Code</th>
+                    <th>Status</th>
+                    <th>Registered At</th>
+                </tr>
+                </thead>
+                <tbody id="myRegistrationsBody"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<script src="/js/shared.js"></script>
+<script src="/js/student.js"></script>
+</body>
+</html>
